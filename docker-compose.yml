@@ -1,7 +1,13 @@
+secrets:
+    db_password:
+    file: ./secrets/db_password.txt
+
 services:
   mongodb:
     container_name: oscbdb
     image: mongo:7.0  # Updated to MongoDB version 7.0
+    secrets:
+      - db_password
     restart: always
     command: mongod --port 65530
     ports:
@@ -21,7 +27,7 @@ services:
       ME_CONFIG_MONGODB_PORT: "65530"
       ME_CONFIG_BASICAUTH: "true"
       ME_CONFIG_BASICAUTH_USERNAME: "admin"
-      ME_CONFIG_BASICAUTH_PASSWORD: "eYVX7EwVmmxKPCDmwMtyKVge8oLd2t81"
+      ME_CONFIG_BASICAUTH_PASSWORD_FILE: /run/secrets/db_password
     ports:
       - "0.0.0.0:8081:8081"
     depends_on:
