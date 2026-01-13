@@ -27,7 +27,7 @@ services:
       ME_CONFIG_MONGODB_PORT: "65530"
       ME_CONFIG_BASICAUTH: "true"
       ME_CONFIG_BASICAUTH_USERNAME: "admin"
-      ME_CONFIG_BASICAUTH_PASSWORD_FILE: /run/secrets/db_password
+      ME_CONFIG_BASICAUTH_PASSWORD: /run/secrets/db_password
     ports:
       - "0.0.0.0:8081:8081"
     depends_on:
