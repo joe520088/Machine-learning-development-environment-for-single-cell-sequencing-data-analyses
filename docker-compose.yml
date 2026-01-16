@@ -57,7 +57,7 @@ services:
       - 5673:5673
       - 15673:15672
     env_file:
-      - ./rabbitmq.env
+      - ./env-file-folder/rabbitmq.env
     volumes:
       - /ps/code/oscb/db/rabbitmq/data/:/var/lib/rabbitmq/
       - /ps/code/oscb/db/rabbitmq/log/:/var/log/rabbitmq
@@ -93,7 +93,7 @@ services:
     networks:
       - oscb-network
     env_file:
-      - .env
+      - /env-file-folder/.env
     depends_on:
       - mongodb
       - oscb_redis
@@ -112,7 +112,7 @@ services:
     # command: celery --app project.server.tasks.celery worker --loglevel=info --logfile=project/logs/celery.log -P gevent
     # command: celery multi start 3 -A project.server.tasks.celery worker -l info
     env_file:
-      - .env
+      - 
     deploy:
       resources:
         reservations:
@@ -149,7 +149,7 @@ services:
     # command: celery --app project.server.tasks.celery worker --loglevel=info --logfile=project/logs/celery.log -P gevent
     # command: celery multi start 3 -A project.server.tasks.celery worker -l info
     env_file:
-      - .env
+      - /env-file-folder/.env
     deploy:
       resources:
         reservations:
@@ -185,7 +185,7 @@ services:
     # command: celery --app project.server.tasks.celery worker --loglevel=info --logfile=project/logs/celery.log -P gevent
     # command: celery multi start 3 -A project.server.tasks.celery worker -l info
     env_file:
-      - .env
+      - /env-file-folder/.env
     deploy:
       resources:
         reservations:
@@ -218,7 +218,7 @@ services:
     ports:
       - 5558:5555
     env_file:
-      - .env
+      - /env-file-folder/.env
     depends_on:
       - celery-api
       - oscb_rabbitmq
@@ -242,7 +242,7 @@ services:
             "--default-authentication-plugin=mysql_native_password",
         ]
     env_file:
-      - ./oscb-ui/.env
+      - ./env-file-folder/oscb-ui.env
     ports:
       - 3308:3308  
     networks:
@@ -266,7 +266,7 @@ services:
       - HOST_URL=c240g5-110129.wisc.cloudlab.us
       - SSH_CONNECTION=${SSH_CONNECTION}
     env_file:
-      - ./oscb-ui/oscb-node/.env  
+      - ./env-file-folder/oscb-node.env
     depends_on:
       - oscb_mysql
     volumes:
@@ -298,7 +298,7 @@ services:
     depends_on:
         - oscb_mysql
     env_file:
-        - ./oscb-ui/.env
+        - ./env-file-folder/oscb-ui.env
     networks:
       - oscb-network
 
